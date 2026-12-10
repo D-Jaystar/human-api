@@ -51,9 +51,3 @@ def get_active_window_info() -> dict[str, str]:
         "window_title": window_title,
     }
 
-
-if __name__ == "__main__":
-    print("Actieve venster informatie:")
-    info = get_active_window_info()
-    print(f"  Applicatie:   {info['app_name']}")
-    print(f"  Venstertitel: {info['window_title']}")

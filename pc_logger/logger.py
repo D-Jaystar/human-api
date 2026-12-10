@@ -192,20 +192,3 @@ class PCLogger:
         self.flush_current_block()
         print("[LOGGER] Succesvol gestopt.")
 
-
-if __name__ == "__main__":
-    # Test instantie (werkt ook met dummy token in offline buffer modus)
-    logger = PCLogger(
-        device_id="pc-01",
-        token="test_token",
-        api_url="http://127.0.0.1:8000",
-        poll_interval=1.0,
-        afk_threshold_sec=5,
-    )
-
-    print("Logger testcyclus draaien (2 seconden)...")
-    for _ in range(2):
-        logger.step()
-        time.sleep(1)
-    logger.flush_current_block()
-    print("Testcyclus succesvol voltooid! Gebufferde items:", len(logger.offline_queue))
