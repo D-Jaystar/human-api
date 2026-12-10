@@ -1,4 +1,6 @@
 import sqlite3
+from datetime import datetime, timedelta, timezone
+
 try:
     from backend.db.database import get_db_connection
 except ModuleNotFoundError:
@@ -170,4 +172,28 @@ def get_hourly_stats(hour_bucket: str) -> sqlite3.Row | None:
             (hour_bucket,),
         )
         return cursor.fetchone()
+
+def get_logs_for_hour(hour_bucket: str) -> list[sqlite3.Row]:
+    """
+    Haalt alle activiteitslogs op die binnen één specifiek uur (UTC) vallen.
+    """
+    start_dt = datetime.strptime(hour_bucket, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    end_dt = start_dt + timedelta(hours=1)
+
+    start_iso = start_dt.isoformat()
+    end_iso = end_dt.isoformat()
+
+    with get_db_connection() as conn:
+        cursor = conn.execute(
+            """
+            SELECT * FROM activity_logs
+            WHERE start_time >= ? AND start_time < ?
+            ORDER BY start_time ASC
+            """,
+            (start_iso, end_iso),
+        )
+        return cursor.fetchall()
+
+         
+
 
