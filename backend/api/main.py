@@ -1,9 +1,8 @@
 from fastapi import FastAPI, Header, HTTPException, Request
 from backend.models.schemas import ActivityLogCreate, DeviceRegister, HealthMetricCreate
 from backend.api.security import check_rate_limit, generate_device_token, hash_token, verify_token
-from backend.db.crud import get_device, log_activity, log_health_metric, register_device
+from backend.db.crud import get_device, log_activity, log_health_metric, register_device, get_hourly_stats
 from backend.services.aggregator import aggregate_hour
-from db.crud import get_hourly_stats
 
 app = FastAPI(
     title="Human API",
@@ -171,7 +170,7 @@ def create_health_metric(
 
 
 
-@app.get("api/stats/hourly")
+@app.get("/api/stats/hourly")
 def read_hourly_stats(
         device_id: str,
         hour_bucket: str,
