@@ -58,3 +58,12 @@ def aggregate_hour(hour_bucket: str) -> dict:
         "top_app": top_app,
         "fragmentation_rate": fragmentation_rate,
     }
+
+def aggregate_day(date_str: str) -> list[dict]:
+    daily_results = []
+    for hour in range(24):
+        hour_bucket = f"{date_str} {hour:02d}:00"
+        stats = aggregate_hour(hour_bucket)
+        if stats["active_sec"] > 0 or stats["afk_sec"] > 0:
+            daily_results.append(stats)
+    return daily_results
